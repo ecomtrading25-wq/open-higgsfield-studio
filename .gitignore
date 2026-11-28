@@ -1,0 +1,8 @@
+node_modules/
+dist/
+output/
+.env
+.cache/
+*.mp4
+*.ass
+*.zip
