@@ -25,6 +25,7 @@ export interface PipelineOptions {
   voicePreset?: string;
   vocalEnergy?: VocalEnergy;
   voiceoverOptions?: VoiceoverOptions;
+  customScript?: any;
   onProgress?: (event: PipelineProgressEvent) => void;
 }
 
@@ -79,7 +80,7 @@ export class HiggsfieldPipeline {
       stageName: 'Script & ViMax Critic',
       detail: 'Generating 5-scene viral arc and computing stop-rate prediction',
     });
-    const rawScript = this.scriptGenerator.generateUGCScript(
+    const rawScript = options.customScript || this.scriptGenerator.generateUGCScript(
       options.productName,
       options.targetAudience || 'Digital creators & knowledge workers',
       options.hookStyle || 'relatable_rant'

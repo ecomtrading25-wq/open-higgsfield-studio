@@ -3,6 +3,7 @@ import archiver from 'archiver';
 import { HiggsfieldPipeline } from './pipeline';
 import { CampaignMatrixEngine } from './campaignMatrix';
 import { SocialPublisher } from './publisher';
+import { ScriptGenerator } from './scriptGenerator';
 import * as path from 'path';
 import * as fs from 'fs';
 import * as dotenv from 'dotenv';
@@ -26,6 +27,7 @@ app.use('/output', express.static(outputDir));
 const pipeline = new HiggsfieldPipeline();
 const matrixEngine = new CampaignMatrixEngine(pipeline);
 const publisher = new SocialPublisher();
+const scriptGen = new ScriptGenerator();
 
 // SSE progress subscriber set
 const progressSubscribers: Set<express.Response> = new Set();
@@ -88,9 +90,43 @@ app.get('/api/history', (_req, res) => {
   }
 });
 
+app.post('/api/draft-script', (req, res) => {
+  try {
+    const { product, target, style } = req.body;
+    const script = scriptGen.generateUGCScript(
+      product || 'SaaS Growth Engine',
+      target || 'Startup Founders',
+      style || 'relatable_rant'
+    );
+    res.json({ script, hookScore: script.hookScore });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/score-hook', (req, res) => {
+  try {
+    const { hookText, hookStyle } = req.body;
+    const mockScene = {
+      index: 1,
+      type: 'hook' as const,
+      durationSeconds: 3,
+      narration: hookText || '',
+      visualPrompt: '',
+      cameraMovement: '',
+      emotion: '',
+      bRollRequired: false,
+    };
+    const score = scriptGen.evaluateHookViMax(mockScene, hookStyle || 'relatable_rant');
+    res.json(score);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.post('/api/generate', async (req, res) => {
   try {
-    const { product, target, style, model, aspectRatio, characterOverrides, voicePreset, vocalEnergy, voiceoverOptions } = req.body;
+    const { product, target, style, model, aspectRatio, characterOverrides, voicePreset, vocalEnergy, voiceoverOptions, customScript } = req.body;
     const result = await pipeline.run({
       productName: product || 'SaaS Growth Engine',
       targetAudience: target || 'Startup Founders',
@@ -101,6 +137,7 @@ app.post('/api/generate', async (req, res) => {
       voicePreset: voicePreset || 'fish-audio-us-female-energy',
       vocalEnergy: vocalEnergy || 'candid_conversational',
       voiceoverOptions,
+      customScript,
       onProgress: (prog) => {
         broadcastProgress({ type: 'progress', ...prog });
       },
@@ -1065,9 +1102,14 @@ app.get('/', (_req, res) => {
           </select>
         </div>
 
-        <button type="submit" id="submitBtn" class="btn-generate">
-          <span>⚡ Generate Master Video Ad</span>
-        </button>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; position: sticky; bottom: 0; background: var(--surface-glass); backdrop-filter: blur(20px); padding-top: 10px;">
+          <button type="button" onclick="preflightScript()" class="btn-outline" style="border-color: var(--accent); color: var(--accent); font-weight: 800; padding: 13px 8px; justify-content: center; border-radius: 12px; font-size: 0.85rem;">
+            <span>📝 Pre-Flight</span>
+          </button>
+          <button type="submit" id="submitBtn" class="btn-generate" style="margin-top: 0; padding: 13px 12px; font-size: 0.88rem;">
+            <span>⚡ Generate</span>
+          </button>
+        </div>
       </form>
     </aside>
 
@@ -1244,73 +1286,6 @@ app.get('/', (_req, res) => {
       }
     }
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      submitBtn.disabled = true;
-
-      const payload = {
-        product: document.getElementById('productInput').value,
-        target: document.getElementById('targetInput').value,
-        model: document.getElementById('engineSelect').value,
-        aspectRatio: document.getElementById('aspectSelect').value,
-        style: document.getElementById('hookSelect').value,
-        vocalEnergy: document.getElementById('energySelect').value,
-        characterOverrides: {
-          customPhotoBase64: customFaceBase64,
-          faceLockWeight: Number(document.getElementById('faceWeightSlider').value) / 100,
-        },
-        voiceoverOptions: {
-          useF5Cloning: !!customVoiceBase64,
-          referenceAudioClip: customVoiceBase64,
-        }
-      };
-
-      stageFeed.innerHTML = '<div style="text-align: center; padding: 60px 20px;"><div style="font-size: 2.4rem; margin-bottom: 14px; animation: pulse 1s infinite;">⚡</div><p id="hudStageTitle" style="font-weight: 800; color: var(--text-1); font-size: 1.15rem;">Autonomous Pipeline Initializing...</p><div style="width: 320px; height: 7px; background: var(--surface-3); border-radius: 99px; margin: 18px auto; overflow: hidden;"><div id="hudProgressBar" style="width: 15%; height: 100%; background: var(--accent-gradient); transition: width 0.3s ease;"></div></div><p id="hudDetailText" style="color: var(--text-2); font-size: 0.85rem; font-family: var(--mono);">Preparing neural compute nodes...</p></div>';
-
-      // Connect SSE stream for live HUD updates
-      const sse = new EventSource('/api/progress-stream');
-      sse.onmessage = (event) => {
-        try {
-          const data = JSON.parse(event.data);
-          if (data.type === 'progress') {
-            const pct = Math.round((data.step / data.totalSteps) * 100);
-            const titleEl = document.getElementById('hudStageTitle');
-            const barEl = document.getElementById('hudProgressBar');
-            const detailEl = document.getElementById('hudDetailText');
-            if (titleEl) titleEl.innerText = 'Step ' + data.step + '/5: ' + data.stageName;
-            if (barEl) barEl.style.width = pct + '%';
-            if (detailEl) detailEl.innerText = data.detail;
-          }
-        } catch {}
-      };
-
-      try {
-        if (currentMode === 'batch') {
-          const res = await fetch('/api/batch-generate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          renderBatch(data);
-        } else {
-          const res = await fetch('/api/generate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          renderJob(data);
-        }
-        loadHistory();
-      } catch (err) {
-        stageFeed.innerHTML = '<p style="color: var(--pink); text-align: center;">Error: ' + err.message + '</p>';
-      } finally {
-        submitBtn.disabled = false;
-        setMode(currentMode);
-      }
-    });
-
     function renderJob(data) {
       if (!data) return;
 
@@ -1397,6 +1372,165 @@ app.get('/', (_req, res) => {
         alert('Publish failed: ' + e.message);
       }
     }
+
+    let currentPreflightScript = null;
+    let hookDebounceTimer = null;
+
+    async function preflightScript() {
+      const product = document.getElementById('productInput').value;
+      const target = document.getElementById('targetInput').value;
+      const style = document.getElementById('hookSelect').value;
+
+      stageFeed.innerHTML = '<div style="text-align: center; padding: 60px 20px;"><div style="font-size: 2.2rem; margin-bottom: 12px; animation: pulse 1s infinite;">📝</div><p style="font-weight: 800; color: var(--text-1); font-size: 1.15rem;">Synthesizing 5-Scene Viral Arc & ViMax Stop-Rate...</p></div>';
+
+      try {
+        const res = await fetch('/api/draft-script', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product, target, style })
+        });
+        const data = await res.json();
+        currentPreflightScript = data.script;
+        renderPreflightStudio(data.script);
+      } catch (err) {
+        stageFeed.innerHTML = '<p style="color: var(--pink); text-align: center;">Pre-flight failed: ' + err.message + '</p>';
+      }
+    }
+
+    function renderPreflightStudio(script) {
+      exportHub.innerHTML = '<button onclick="executeRender(currentPreflightScript)" class="btn-generate" style="padding: 9px 18px; font-size: 0.85rem; position: static;">🚀 Render Video from this Script</button>';
+
+      let html = '<div style="display: flex; flex-direction: column; gap: 20px;">';
+      html += '<div style="background: linear-gradient(135deg, rgba(79, 70, 229, 0.08), rgba(6, 182, 212, 0.06)); border: 1px solid rgba(79, 70, 229, 0.25); border-radius: 16px; padding: 22px; display: flex; align-items: center; justify-content: space-between;">';
+      html += '<div><span style="font-size: 0.72rem; font-family: var(--mono); font-weight: 800; color: var(--accent); text-transform: uppercase;">⚡ 2026 Live Script Studio</span><h2 style="font-size: 1.3rem; font-weight: 900; color: var(--text-1); margin-top: 4px;">' + script.productName + '</h2><p style="font-size: 0.82rem; color: var(--text-2);">Hook Archetype: ' + script.hookStyle + ' • Total Pacing: ' + script.totalDurationSeconds + 's</p></div>';
+      html += '<button onclick="executeRender(currentPreflightScript)" class="btn-generate" style="padding: 11px 22px; font-size: 0.9rem; position: static;">🚀 Render Video</button>';
+      html += '</div>';
+
+      if (script.hookScore) {
+        html += '<div class="critic-card" id="preflightCriticCard">';
+        html += '<div class="critic-header"><span>🎯 ViMax Live Stop-Rate Radar</span><span id="preflightPacingBadge" style="font-family: var(--mono); color: var(--accent);">' + script.hookScore.recommendedPacing + '</span></div>';
+        html += '<div class="critic-metrics">';
+        html += '<div class="metric-pill"><div class="label">Virality Score</div><div class="value" id="radarVirality">' + script.hookScore.viralityScore + '/100</div></div>';
+        html += '<div class="metric-pill"><div class="label">3s Retention Prediction</div><div class="value" id="radarRetention">' + script.hookScore.retentionPredictionPct + '%</div></div>';
+        html += '</div>';
+        html += '<p style="font-size: 0.82rem; color: var(--text-2); line-height: 1.45;" id="radarFeedback"><em>"' + script.hookScore.feedback + '"</em></p>';
+        html += '</div>';
+      }
+
+      html += '<div><span class="section-title">✏️ Interactive Storyboard (Edit Lines to Re-score)</span>';
+      html += '<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">';
+
+      script.scenes.forEach((s, idx) => {
+        html += '<div class="scene-block" style="padding: 18px;">';
+        html += '<div class="scene-meta-row"><span>SCENE ' + s.index + ' — ' + s.type.toUpperCase() + ' (' + s.durationSeconds + 's)</span><span style="color: var(--text-3); font-style: italic;">' + s.cameraMovement + '</span></div>';
+        html += '<textarea rows="2" style="margin-top: 8px; font-weight: 500; line-height: 1.4;" oninput="updateSceneNarration(' + idx + ', this.value)">' + s.narration + '</textarea>';
+        html += '</div>';
+      });
+
+      html += '</div></div></div>';
+      stageFeed.innerHTML = html;
+    }
+
+    function updateSceneNarration(index, text) {
+      if (!currentPreflightScript) return;
+      currentPreflightScript.scenes[index].narration = text;
+
+      if (index === 0) {
+        clearTimeout(hookDebounceTimer);
+        hookDebounceTimer = setTimeout(async () => {
+          try {
+            const res = await fetch('/api/score-hook', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ hookText: text, hookStyle: document.getElementById('hookSelect').value })
+            });
+            const score = await res.json();
+            currentPreflightScript.hookScore = score;
+            const viralityEl = document.getElementById('radarVirality');
+            const retentionEl = document.getElementById('radarRetention');
+            const feedbackEl = document.getElementById('radarFeedback');
+            const pacingEl = document.getElementById('preflightPacingBadge');
+            if (viralityEl) viralityEl.innerText = score.viralityScore + '/100';
+            if (retentionEl) retentionEl.innerText = score.retentionPredictionPct + '%';
+            if (feedbackEl) feedbackEl.innerHTML = '<em>"' + score.feedback + '"</em>';
+            if (pacingEl) pacingEl.innerText = score.recommendedPacing;
+          } catch {}
+        }, 250);
+      }
+    }
+
+    function executeRender(customScript) {
+      const payload = {
+        product: document.getElementById('productInput').value,
+        target: document.getElementById('targetInput').value,
+        model: document.getElementById('engineSelect').value,
+        aspectRatio: document.getElementById('aspectSelect').value,
+        style: document.getElementById('hookSelect').value,
+        vocalEnergy: document.getElementById('energySelect').value,
+        customScript,
+        characterOverrides: {
+          customPhotoBase64: customFaceBase64,
+          faceLockWeight: Number(document.getElementById('faceWeightSlider').value) / 100,
+        },
+        voiceoverOptions: {
+          useF5Cloning: !!customVoiceBase64,
+          referenceAudioClip: customVoiceBase64,
+        }
+      };
+      runPipelineWithPayload(payload);
+    }
+
+    async function runPipelineWithPayload(payload) {
+      submitBtn.disabled = true;
+      stageFeed.innerHTML = '<div style="text-align: center; padding: 60px 20px;"><div style="font-size: 2.4rem; margin-bottom: 14px; animation: pulse 1s infinite;">⚡</div><p id="hudStageTitle" style="font-weight: 800; color: var(--text-1); font-size: 1.15rem;">Autonomous Pipeline Initializing...</p><div style="width: 320px; height: 7px; background: var(--surface-3); border-radius: 99px; margin: 18px auto; overflow: hidden;"><div id="hudProgressBar" style="width: 15%; height: 100%; background: var(--accent-gradient); transition: width 0.3s ease;"></div></div><p id="hudDetailText" style="color: var(--text-2); font-size: 0.85rem; font-family: var(--mono);">Preparing neural compute nodes...</p></div>';
+
+      const sse = new EventSource('/api/progress-stream');
+      sse.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.type === 'progress') {
+            const pct = Math.round((data.step / data.totalSteps) * 100);
+            const titleEl = document.getElementById('hudStageTitle');
+            const barEl = document.getElementById('hudProgressBar');
+            const detailEl = document.getElementById('hudDetailText');
+            if (titleEl) titleEl.innerText = 'Step ' + data.step + '/5: ' + data.stageName;
+            if (barEl) barEl.style.width = pct + '%';
+            if (detailEl) detailEl.innerText = data.detail;
+          }
+        } catch {}
+      };
+
+      try {
+        if (currentMode === 'batch') {
+          const res = await fetch('/api/batch-generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          renderBatch(data);
+        } else {
+          const res = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          renderJob(data);
+        }
+        loadHistory();
+      } catch (err) {
+        stageFeed.innerHTML = '<p style="color: var(--pink); text-align: center;">Error: ' + err.message + '</p>';
+      } finally {
+        submitBtn.disabled = false;
+        setMode(currentMode);
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      executeRender(currentPreflightScript);
+    });
 
     loadHistory();
   </script>
