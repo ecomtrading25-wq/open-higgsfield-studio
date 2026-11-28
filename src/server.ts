@@ -183,43 +183,95 @@ app.get('/api/export/:jobId', (req, res) => {
 app.get('/', (_req, res) => {
   res.send(`
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HIGGSFIELD // OS Studio (2026 Creative Director)</title>
+  <title>HIGGSFIELD // OS Studio 2026 — Light & New Age</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+    /* ========================================================
+       2026 LIGHT & NEW AGE SPATIAL DESIGN SYSTEM
+       ======================================================== */
     :root {
-      --bg: #030712;
-      --surface-1: #0B0F19;
-      --surface-2: #111827;
-      --surface-3: #1F2937;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-focus: rgba(99, 102, 241, 0.6);
-      --accent: #6366F1;
-      --accent-light: #818CF8;
-      --accent-glow: rgba(99, 102, 241, 0.25);
-      --cyan: #06B6D4;
-      --cyan-glow: rgba(6, 182, 212, 0.2);
-      --pink: #EC4899;
-      --emerald: #10B981;
-      --text-1: #F9FAFB;
-      --text-2: #9CA3AF;
-      --text-3: #6B7280;
+      /* 2026 Light Luminescence (Default) */
+      --bg: #F8FAFC;
+      --bg-gradient: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(236, 72, 153, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.04) 0px, transparent 40%);
+      --surface-1: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --surface-3: #E2E8F0;
+      --surface-card: rgba(255, 255, 255, 0.82);
+      --surface-glass: rgba(255, 255, 255, 0.75);
+      --surface-input: #FFFFFF;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-subtle: rgba(15, 23, 42, 0.04);
+      --border-focus: rgba(99, 102, 241, 0.55);
+      --border-card: rgba(226, 232, 240, 0.9);
+      --text-1: #0F172A;
+      --text-2: #475569;
+      --text-3: #94A3B8;
+      --accent: #4F46E5;
+      --accent-light: #6366F1;
+      --accent-glow: rgba(79, 70, 229, 0.16);
+      --accent-gradient: linear-gradient(135deg, #4F46E5, #6366F1 50%, #06B6D4 100%);
+      --cyan: #0284C7;
+      --cyan-light: #06B6D4;
+      --cyan-glow: rgba(6, 182, 212, 0.15);
+      --emerald: #059669;
+      --emerald-light: #10B981;
+      --pink: #E11D48;
+      --card-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+      --hero-shadow: 0 25px 60px -12px rgba(79, 70, 229, 0.12), 0 12px 24px -4px rgba(15, 23, 42, 0.05);
       --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', monospace;
     }
 
+    [data-theme="dark"] {
+      /* 2026 Obsidian Void */
+      --bg: #030712;
+      --bg-gradient: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.18), transparent),
+        radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.08), transparent 40%),
+        radial-gradient(circle at 0% 100%, rgba(236, 72, 153, 0.06), transparent 40%);
+      --surface-1: #0B0F19;
+      --surface-2: #111827;
+      --surface-3: #1F2937;
+      --surface-card: rgba(11, 15, 25, 0.78);
+      --surface-glass: rgba(17, 24, 39, 0.7);
+      --surface-input: rgba(17, 24, 39, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.04);
+      --border-focus: rgba(99, 102, 241, 0.6);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --text-1: #F9FAFB;
+      --text-2: #9CA3AF;
+      --text-3: #6B7280;
+      --accent: #6366F1;
+      --accent-light: #818CF8;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --accent-gradient: linear-gradient(135deg, #6366F1, #818CF8 50%, #06B6D4 100%);
+      --cyan: #06B6D4;
+      --cyan-light: #22D3EE;
+      --cyan-glow: rgba(6, 182, 212, 0.2);
+      --emerald: #10B981;
+      --emerald-light: #34D399;
+      --pink: #EC4899;
+      --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --hero-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.7);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    
+
     body {
       background-color: var(--bg);
-      background-image: 
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent),
-        radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.08), transparent 40%);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--text-1);
       font-family: var(--font);
       min-height: 100vh;
@@ -227,92 +279,133 @@ app.get('/', (_req, res) => {
       flex-direction: column;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Top Navigation Bar */
+    /* Ambient Spatial Aura Header */
     nav.topbar {
-      height: 64px;
+      height: 68px;
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 15, 25, 0.7);
-      backdrop-filter: blur(20px);
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px) saturate(180%);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 28px;
+      padding: 0 32px;
       position: sticky;
       top: 0;
       z-index: 50;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: all 0.3s ease;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand-logo {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent-gradient);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px var(--accent-glow);
+      box-shadow: 0 8px 20px var(--accent-glow);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .brand-logo:hover {
+      transform: scale(1.05) rotate(2deg);
     }
 
     .brand-logo svg {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       fill: white;
     }
 
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .brand-title {
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       display: flex;
       align-items: center;
       gap: 8px;
+      color: var(--text-1);
     }
 
     .version-tag {
       font-family: var(--mono);
       font-size: 0.65rem;
-      padding: 2px 7px;
-      background: rgba(99, 102, 241, 0.15);
-      color: var(--accent-light);
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      font-weight: 600;
+      padding: 2px 8px;
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(99, 102, 241, 0.25);
       border-radius: 9999px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    /* Theme Switcher Toggle */
+    .theme-toggle-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--text-1);
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px var(--accent-glow);
+      transform: translateY(-1px);
     }
 
     .status-indicator {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-2);
       font-family: var(--mono);
-      background: rgba(17, 24, 39, 0.6);
-      padding: 6px 12px;
+      background: var(--surface-1);
+      padding: 7px 14px;
       border-radius: 9999px;
       border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
     }
 
     .status-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
+      background: var(--emerald-light);
+      box-shadow: 0 0 10px var(--emerald-light);
       animation: pulse 2s infinite ease-in-out;
     }
 
@@ -321,45 +414,47 @@ app.get('/', (_req, res) => {
       50% { opacity: 0.4; transform: scale(0.85); }
     }
 
-    /* Main Layout Grid */
+    /* Main Spatial Studio Grid */
     .studio-container {
       display: grid;
-      grid-template-columns: 460px 1fr;
+      grid-template-columns: 480px 1fr;
       flex: 1;
-      height: calc(100vh - 64px);
+      height: calc(100vh - 68px);
       overflow: hidden;
     }
 
     /* Left Control Sidebar */
     aside.sidebar {
-      background: rgba(11, 15, 25, 0.5);
+      background: var(--surface-glass);
       border-right: 1px solid var(--border);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(28px) saturate(180%);
       overflow-y: auto;
-      padding: 24px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
+      transition: background 0.3s ease;
     }
 
+    /* Mode Segmented Controls */
     .mode-toggle-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--surface-1);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px;
-      gap: 4px;
+      border-radius: 12px;
+      padding: 5px;
+      gap: 6px;
     }
 
     .mode-tab {
       background: transparent;
       border: none;
       color: var(--text-2);
-      padding: 9px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border-radius: 7px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: 9px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -369,16 +464,22 @@ app.get('/', (_req, res) => {
     }
 
     .mode-tab.active {
+      background: var(--surface-1);
+      color: var(--accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="dark"] .mode-tab.active {
       background: var(--surface-3);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     .section-title {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--text-3);
       margin-bottom: 8px;
       display: flex;
@@ -389,13 +490,13 @@ app.get('/', (_req, res) => {
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .field-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-2);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-1);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -405,31 +506,32 @@ app.get('/', (_req, res) => {
       font-size: 0.72rem;
       color: var(--cyan);
       font-family: var(--mono);
+      font-weight: 600;
     }
 
     input[type="text"], select, textarea {
       width: 100%;
-      background: rgba(17, 24, 39, 0.8);
+      background: var(--surface-input);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
+      border-radius: 10px;
+      padding: 11px 16px;
       color: var(--text-1);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-family: var(--font);
       outline: none;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
     }
 
     input[type="text"]:focus, select:focus, textarea:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-glow);
-      background: #111827;
     }
 
-    /* Preset Chips */
+    /* Radiant Preset Chips */
     .chip-scroll {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 4px;
     }
@@ -439,49 +541,54 @@ app.get('/', (_req, res) => {
 
     .chip {
       white-space: nowrap;
-      background: var(--surface-2);
+      background: var(--surface-1);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.75rem;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
       color: var(--text-2);
       cursor: pointer;
-      font-weight: 500;
-      transition: all 0.15s ease;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: all 0.16s ease;
     }
 
     .chip:hover {
-      color: #fff;
+      color: var(--accent);
       border-color: var(--accent);
-      background: rgba(99, 102, 241, 0.12);
+      background: var(--surface-2);
+      transform: translateY(-1px);
     }
 
-    /* Upload Dropzones */
+    /* Spatial Dropzone Cards */
     .drop-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
     }
 
     .dropzone-card {
-      border: 1px dashed var(--border);
-      background: rgba(17, 24, 39, 0.5);
-      border-radius: 10px;
-      padding: 14px 10px;
+      border: 1.5px dashed var(--border);
+      background: var(--surface-1);
+      border-radius: 12px;
+      padding: 16px 12px;
       text-align: center;
       cursor: pointer;
       position: relative;
-      transition: all 0.2s ease;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100px;
+      min-height: 110px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
     }
 
     .dropzone-card:hover {
       border-color: var(--accent);
-      background: rgba(99, 102, 241, 0.05);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px var(--accent-glow);
     }
 
     .dropzone-card input[type="file"] {
@@ -494,25 +601,25 @@ app.get('/', (_req, res) => {
     }
 
     .drop-icon {
-      font-size: 1.4rem;
-      margin-bottom: 4px;
+      font-size: 1.6rem;
+      margin-bottom: 5px;
     }
 
     .drop-title {
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--text-1);
     }
 
     .drop-hint {
-      font-size: 0.65rem;
+      font-size: 0.68rem;
       color: var(--text-3);
       margin-top: 2px;
     }
 
     .preview-thumb {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent);
@@ -520,22 +627,22 @@ app.get('/', (_req, res) => {
       margin-bottom: 4px;
     }
 
-    /* Primary Generate Button */
+    /* 2026 Primary Action Button */
     .btn-generate {
-      background: linear-gradient(135deg, #6366F1, #4F46E5);
-      color: white;
+      background: var(--accent-gradient);
+      color: #FFFFFF;
       border: none;
-      padding: 14px 20px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 700;
+      padding: 15px 22px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 800;
       letter-spacing: -0.01em;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 20px var(--accent-glow);
+      gap: 10px;
+      box-shadow: 0 8px 24px var(--accent-glow);
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       position: sticky;
       bottom: 0;
@@ -544,23 +651,22 @@ app.get('/', (_req, res) => {
 
     .btn-generate:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 12px 32px var(--accent-glow);
     }
 
     .btn-generate:disabled {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: not-allowed;
       transform: none;
     }
 
-    /* Main Stage / Canvas */
+    /* Main Stage / Spatial Canvas */
     main.stage {
       display: flex;
       flex-direction: column;
       overflow-y: auto;
-      background: rgba(3, 7, 18, 0.6);
-      padding: 32px;
-      gap: 28px;
+      padding: 36px 40px;
+      gap: 32px;
     }
 
     .stage-header {
@@ -568,13 +674,20 @@ app.get('/', (_req, res) => {
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
+      padding-bottom: 20px;
     }
 
     .stage-title {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text-1);
+    }
+
+    .stage-subtitle {
+      color: var(--text-2);
+      font-size: 0.88rem;
+      margin-top: 4px;
     }
 
     .stage-actions {
@@ -586,79 +699,83 @@ app.get('/', (_req, res) => {
       background: var(--surface-1);
       border: 1px solid var(--border);
       color: var(--text-2);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 9px;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
+      gap: 7px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: all 0.16s ease;
     }
 
     .btn-outline:hover {
-      color: #fff;
+      color: var(--accent);
       border-color: var(--accent);
+      box-shadow: 0 4px 14px var(--accent-glow);
+      transform: translateY(-1px);
     }
 
-    /* Live Video Player Hub */
+    /* Spatial Video Player Hero Card */
     .player-hero-card {
       display: grid;
-      grid-template-columns: 340px 1fr;
-      background: var(--surface-1);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      grid-template-columns: 360px 1fr;
+      background: var(--surface-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      box-shadow: var(--hero-shadow);
+      backdrop-filter: blur(28px) saturate(180%);
     }
 
     .video-viewport {
-      background: #000;
+      background: #000000;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px;
       position: relative;
     }
 
     .video-viewport video {
-      max-height: 520px;
+      max-height: 540px;
       width: 100%;
-      border-radius: 10px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.8);
-      background: #070913;
+      border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+      background: #0B0F19;
     }
 
     .metadata-panel {
-      padding: 28px;
+      padding: 32px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 22px;
       border-left: 1px solid var(--border);
       overflow-y: auto;
     }
 
-    /* ViMax Critic Radar Widget */
+    /* ViMax Critic Spatial Card */
     .critic-card {
-      background: rgba(6, 182, 212, 0.06);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.06), rgba(99, 102, 241, 0.04));
       border: 1px solid rgba(6, 182, 212, 0.25);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .critic-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 800;
       color: var(--cyan);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .critic-metrics {
@@ -668,37 +785,78 @@ app.get('/', (_req, res) => {
     }
 
     .metric-pill {
-      background: rgba(17, 24, 39, 0.8);
+      background: var(--surface-1);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     }
 
-    .metric-pill .label { font-size: 0.7rem; color: var(--text-3); text-transform: uppercase; }
-    .metric-pill .value { font-size: 1.2rem; font-weight: 800; font-family: var(--mono); color: #fff; margin-top: 2px; }
+    .metric-pill .label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
 
-    /* Scene Storyboard Timeline */
+    .metric-pill .value {
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-family: var(--mono);
+      color: var(--text-1);
+      margin-top: 3px;
+    }
+
+    /* Audio Equalizer Visualizer */
+    .equalizer-bar-strip {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      background: var(--accent);
+      border-radius: 99px;
+      animation: eqBounce 1.2s infinite ease-in-out;
+    }
+
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.3s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+
+    /* Scene Storyboard Strip */
     .timeline-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .scene-block {
-      background: var(--surface-2);
+      background: var(--surface-1);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: all 0.2s ease;
+      gap: 9px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .scene-block:hover {
-      border-color: rgba(99, 102, 241, 0.5);
+      border-color: var(--accent);
       transform: translateY(-2px);
+      box-shadow: 0 6px 18px var(--accent-glow);
     }
 
     .scene-meta-row {
@@ -706,12 +864,12 @@ app.get('/', (_req, res) => {
       justify-content: space-between;
       font-size: 0.72rem;
       font-family: var(--mono);
-      font-weight: 600;
-      color: var(--accent-light);
+      font-weight: 700;
+      color: var(--accent);
     }
 
     .scene-narration {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       line-height: 1.45;
       color: var(--text-1);
     }
@@ -722,43 +880,44 @@ app.get('/', (_req, res) => {
       font-style: italic;
     }
 
-    /* History Gallery Grid */
+    /* Past Productions History Grid */
     .history-card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
     }
 
     .gallery-item {
       background: var(--surface-1);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 18px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: all 0.15s ease;
+      gap: 10px;
+      box-shadow: var(--card-shadow);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .gallery-item:hover {
       border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px var(--accent-glow);
     }
 
     .gallery-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-1);
     }
 
     .gallery-sub {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-2);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
   </style>
 </head>
@@ -769,12 +928,20 @@ app.get('/', (_req, res) => {
       <div class="brand-logo">
         <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
       </div>
-      <div class="brand-title">
-        HIGGSFIELD // OS
-        <span class="version-tag">2026.1 Autonomous</span>
+      <div class="brand-info">
+        <div class="brand-title">
+          HIGGSFIELD // OS Studio
+          <span class="version-tag">2026.4 Spatial</span>
+        </div>
       </div>
     </div>
     <div class="top-actions">
+      <!-- Light / Dark Theme Switcher -->
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Obsidian Dark</span>
+      </button>
+
       <div class="status-indicator">
         <div class="status-dot"></div>
         <span>Treg Mesh Active</span>
@@ -798,7 +965,7 @@ app.get('/', (_req, res) => {
 
       <!-- Quick Niche Presets -->
       <div class="field-group">
-        <span class="section-title">✨ Industry Presets</span>
+        <span class="section-title">✨ 2026 Viral Presets</span>
         <div class="chip-scroll">
           <button class="chip" onclick="applyPreset('saas')">💻 SaaS / AI Agent</button>
           <button class="chip" onclick="applyPreset('ecommerce')">🛍️ DTC Hardware</button>
@@ -857,7 +1024,7 @@ app.get('/', (_req, res) => {
         </div>
 
         <!-- Aspect Ratio & Hook Style -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           <div class="field-group">
             <label class="field-label">Canvas Format</label>
             <select id="aspectSelect">
@@ -880,7 +1047,16 @@ app.get('/', (_req, res) => {
 
         <!-- Vocal Pacing -->
         <div class="field-group">
-          <label class="field-label">Vocal Cadence & Dynamic Energy</label>
+          <label class="field-label">
+            <span>Vocal Cadence & Energy</span>
+            <div class="equalizer-bar-strip">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+          </label>
           <select id="energySelect">
             <option value="candid_conversational" selected>Candid Conversational (Natural)</option>
             <option value="hyper_enthusiastic">Hyper Enthusiastic (1.12x + Pitch Up)</option>
@@ -900,7 +1076,7 @@ app.get('/', (_req, res) => {
       <div class="stage-header">
         <div>
           <h1 class="stage-title">Autonomous Creative Canvas</h1>
-          <p style="color: var(--text-2); font-size: 0.85rem; margin-top: 4px;">Storyboarding, kinetic captions, layered audio, and video synthesis</p>
+          <p class="stage-subtitle">Storyboarding, kinetic captions, layered audio mixing, and neural video synthesis</p>
         </div>
         <div class="stage-actions">
           <span id="exportHub"></span>
@@ -909,18 +1085,18 @@ app.get('/', (_req, res) => {
 
       <!-- Feed Container -->
       <div id="stageFeed">
-        <div style="text-align: center; padding: 60px 20px; color: var(--text-3);">
-          <div style="font-size: 2.4rem; margin-bottom: 12px;">🎬</div>
-          <p style="font-weight: 600; color: var(--text-2);">Ready to synthesize your campaign.</p>
-          <p style="font-size: 0.85rem; margin-top: 4px;">Select a preset or upload your face & voice note, then click Generate.</p>
+        <div style="text-align: center; padding: 70px 20px; color: var(--text-3);">
+          <div style="font-size: 2.8rem; margin-bottom: 14px;">🎬</div>
+          <p style="font-weight: 700; color: var(--text-1); font-size: 1.15rem;">Ready to synthesize your campaign.</p>
+          <p style="font-size: 0.88rem; margin-top: 6px; color: var(--text-2);">Select an industry preset or drop a creator face, then hit Generate.</p>
         </div>
       </div>
 
       <!-- History Section -->
       <div>
-        <h2 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px;">📂 Past Generated Productions</h2>
+        <h2 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 18px; color: var(--text-1);">📂 Past Generated Productions</h2>
         <div id="historyGrid" class="history-card-grid">
-          <p style="color: var(--text-3); font-size: 0.85rem;">Loading past jobs...</p>
+          <p style="color: var(--text-3); font-size: 0.88rem;">Loading past productions...</p>
         </div>
       </div>
     </main>
@@ -936,6 +1112,35 @@ app.get('/', (_req, res) => {
     const stageFeed = document.getElementById('stageFeed');
     const historyGrid = document.getElementById('historyGrid');
     const exportHub = document.getElementById('exportHub');
+
+    // Theme Toggle Logic (Light Luminescence ↔ Obsidian Void)
+    function initTheme() {
+      const savedTheme = localStorage.getItem('higgsfield_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeUI(savedTheme);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('higgsfield_theme', next);
+      updateThemeUI(next);
+    }
+
+    function updateThemeUI(theme) {
+      const icon = document.getElementById('themeIcon');
+      const text = document.getElementById('themeText');
+      if (theme === 'dark') {
+        icon.innerText = '☀️';
+        text.innerText = 'Luminescent Light';
+      } else {
+        icon.innerText = '🌙';
+        text.innerText = 'Obsidian Dark';
+      }
+    }
+
+    initTheme();
 
     function setMode(mode) {
       currentMode = mode;
@@ -1060,7 +1265,7 @@ app.get('/', (_req, res) => {
         }
       };
 
-      stageFeed.innerHTML = '<div style="text-align: center; padding: 60px 20px;"><div style="font-size: 2.2rem; margin-bottom: 12px; animation: pulse 1s infinite;">⚡</div><p id="hudStageTitle" style="font-weight: 700; color: #fff; font-size: 1.1rem;">Autonomous Pipeline Initializing...</p><div style="width: 280px; height: 6px; background: var(--surface-3); border-radius: 99px; margin: 16px auto; overflow: hidden;"><div id="hudProgressBar" style="width: 15%; height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); transition: width 0.3s ease;"></div></div><p id="hudDetailText" style="color: var(--text-2); font-size: 0.82rem; font-family: var(--mono);">Preparing neural compute nodes...</p></div>';
+      stageFeed.innerHTML = '<div style="text-align: center; padding: 60px 20px;"><div style="font-size: 2.4rem; margin-bottom: 14px; animation: pulse 1s infinite;">⚡</div><p id="hudStageTitle" style="font-weight: 800; color: var(--text-1); font-size: 1.15rem;">Autonomous Pipeline Initializing...</p><div style="width: 320px; height: 7px; background: var(--surface-3); border-radius: 99px; margin: 18px auto; overflow: hidden;"><div id="hudProgressBar" style="width: 15%; height: 100%; background: var(--accent-gradient); transition: width 0.3s ease;"></div></div><p id="hudDetailText" style="color: var(--text-2); font-size: 0.85rem; font-family: var(--mono);">Preparing neural compute nodes...</p></div>';
 
       // Connect SSE stream for live HUD updates
       const sse = new EventSource('/api/progress-stream');
@@ -1097,23 +1302,7 @@ app.get('/', (_req, res) => {
           const data = await res.json();
           renderJob(data);
         }
-        async function publishCampaign(jobId) {
-      const platform = prompt('Select publish target: "tiktok_ads", "meta_ads", or "webhook"', 'tiktok_ads');
-      if (!platform) return;
-      try {
-        const res = await fetch('/api/publish', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ jobId, platform })
-        });
-        const data = await res.json();
-        alert('🚀 [Publish Success]\\n' + data.message);
-      } catch (e) {
-        alert('Publish failed: ' + e.message);
-      }
-    }
-
-    loadHistory();
+        loadHistory();
       } catch (err) {
         stageFeed.innerHTML = '<p style="color: var(--pink); text-align: center;">Error: ' + err.message + '</p>';
       } finally {
@@ -1126,7 +1315,7 @@ app.get('/', (_req, res) => {
       if (!data) return;
 
       const jobId = data.jobId || (data.outputVideoUrl ? data.outputVideoUrl.split('/').pop().replace('_master.mp4', '') : 'job');
-      exportHub.innerHTML = '<button onclick="publishCampaign(\\'' + jobId + '\\')" class="btn-outline" style="border-color: var(--cyan); color: var(--cyan);">🚀 1-Click Publish</button> <a href="/api/export/' + jobId + '" class="btn-outline">📦 ZIP Bundle</a> <a href="' + data.outputVideoUrl + '" download class="btn-outline" style="border-color: var(--accent); color: #fff;">⬇️ Master MP4</a>';
+      exportHub.innerHTML = '<button onclick="publishCampaign(\\'' + jobId + '\\')" class="btn-outline" style="border-color: var(--cyan); color: var(--cyan);">🚀 1-Click Publish</button> <a href="/api/export/' + jobId + '" class="btn-outline">📦 ZIP Bundle</a> <a href="' + data.outputVideoUrl + '" download class="btn-outline" style="border-color: var(--accent); color: var(--accent);">⬇️ Master MP4</a>';
 
       let html = '<div class="player-hero-card">';
       html += '<div class="video-viewport">';
@@ -1139,8 +1328,8 @@ app.get('/', (_req, res) => {
 
       html += '<div class="metadata-panel">';
       html += '<div>';
-      html += '<h2 style="font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 4px;">' + (data.product || 'Master Cut') + '</h2>';
-      html += '<p style="font-size: 0.82rem; color: var(--text-2);">' + (data.character?.name || 'Creator') + ' • ' + (data.metadata?.videoModel || 'seedance-2.5') + ' • ' + (data.metadata?.aspectRatio || '9:16') + '</p>';
+      html += '<h2 style="font-size: 1.35rem; font-weight: 900; color: var(--text-1); margin-bottom: 4px;">' + (data.product || 'Master Cut') + '</h2>';
+      html += '<p style="font-size: 0.85rem; color: var(--text-2);">' + (data.character?.name || 'Creator') + ' • ' + (data.metadata?.videoModel || 'seedance-2.5') + ' • ' + (data.metadata?.aspectRatio || '9:16') + '</p>';
       html += '</div>';
 
       if (data.script?.hookScore) {
@@ -1150,7 +1339,7 @@ app.get('/', (_req, res) => {
         html += '<div class="metric-pill"><div class="label">Virality Score</div><div class="value">' + data.script.hookScore.viralityScore + '/100</div></div>';
         html += '<div class="metric-pill"><div class="label">3s Retention</div><div class="value">' + data.script.hookScore.retentionPredictionPct + '%</div></div>';
         html += '</div>';
-        html += '<p style="font-size: 0.78rem; color: var(--text-2); line-height: 1.4;"><em>"' + data.script.hookScore.feedback + '"</em></p>';
+        html += '<p style="font-size: 0.82rem; color: var(--text-2); line-height: 1.45;"><em>"' + data.script.hookScore.feedback + '"</em></p>';
         html += '</div>';
       }
 
@@ -1171,21 +1360,21 @@ app.get('/', (_req, res) => {
     }
 
     function renderBatch(matrix) {
-      let html = '<div style="margin-bottom: 14px; padding: 14px; background: rgba(16,185,129,0.08); border: 1px solid var(--emerald); border-radius: 10px;">';
-      html += '<h2 style="color: var(--emerald); font-size: 1.1rem; font-weight: 700;">🔥 3-Hook A/B Campaign Matrix</h2>';
-      html += '<p style="color: var(--text-2); font-size: 0.85rem; margin-top: 2px;">' + matrix.totalVariants + ' video variations ready for ad network deployment</p>';
+      let html = '<div style="margin-bottom: 16px; padding: 18px; background: rgba(16,185,129,0.08); border: 1px solid var(--emerald); border-radius: 14px;">';
+      html += '<h2 style="color: var(--emerald); font-size: 1.15rem; font-weight: 800;">🔥 3-Hook A/B Campaign Matrix</h2>';
+      html += '<p style="color: var(--text-2); font-size: 0.88rem; margin-top: 3px;">' + matrix.totalVariants + ' video variations ready for ad network deployment</p>';
       html += '</div>';
 
-      html += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">';
+      html += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">';
       (matrix.variations || []).forEach((v, idx) => {
-        html += '<div style="background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">';
-        html += '<div style="font-weight: 700; color: var(--accent-light); font-size: 0.95rem;">Variant ' + String.fromCharCode(65 + idx) + ': ' + v.hookName + '</div>';
+        html += '<div style="background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--card-shadow);">';
+        html += '<div style="font-weight: 800; color: var(--accent); font-size: 1rem;">Variant ' + String.fromCharCode(65 + idx) + ': ' + v.hookName + '</div>';
         if (v.result?.outputVideoUrl) {
-          html += '<video controls playsinline style="width: 100%; border-radius: 8px; background: #000;" src="' + v.result.outputVideoUrl + '"></video>';
-          html += '<div style="text-align: right;"><a href="' + v.result.outputVideoUrl + '" download class="btn-outline" style="font-size: 0.72rem; padding: 4px 10px;">⬇️ Download MP4</a></div>';
+          html += '<video controls playsinline style="width: 100%; border-radius: 10px; background: #000;" src="' + v.result.outputVideoUrl + '"></video>';
+          html += '<div style="text-align: right;"><a href="' + v.result.outputVideoUrl + '" download class="btn-outline" style="font-size: 0.76rem; padding: 5px 12px;">⬇️ Download MP4</a></div>';
         }
-        html += '<div style="background: var(--surface-2); padding: 10px; border-radius: 8px; font-size: 0.82rem; color: #fff;">' + v.adCopy + '</div>';
-        html += '<div style="font-size: 0.75rem; color: var(--cyan);">' + v.hashtags.join(' ') + '</div>';
+        html += '<div style="background: var(--surface-2); padding: 12px; border-radius: 10px; font-size: 0.85rem; color: var(--text-1);">' + v.adCopy + '</div>';
+        html += '<div style="font-size: 0.78rem; color: var(--cyan); font-weight: 600;">' + v.hashtags.join(' ') + '</div>';
         html += '</div>';
       });
       html += '</div>';
